@@ -3,7 +3,6 @@ import pandas as pd
 import joblib
 import json
 from pathlib import Path
-import plotly.express as px
 
 #This is the current recipe list, which persists between refreshes until a new search is conducted. 
 if "currentrecipesdf" not in st.session_state:
