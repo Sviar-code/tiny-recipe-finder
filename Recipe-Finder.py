@@ -150,9 +150,9 @@ def home():
                         st.write("Not available")
                 with st.container():
                     st.write(currDict["url"])
-            with plus_column:
+            #with plus_column:
                 #expand_recipe = st.button("Expand here", icon="⏬", key=("expand_here_" + str(i)))
-            with tab_column:
+            #with tab_column:
                 #new_tab = st.button("Expand in new tab", icon="➡️", key=("new_tab_" + str(i)))
 def full_recipe(dictionary):
     st.header(dictionary["title"])
