@@ -18,9 +18,16 @@ st.set_page_config(
     page_title="wiki-recipe-finder",
     page_icon="🍝",
     layout="wide",
-    initial_sidebar_state="expanded"
-)
-
+    initial_sidebar_state="expanded",
+    menu_items = {
+    "About" : """
+    To use the filters, click them and start typing. The filters are inclusive, 
+    so type chicken to get recipes with chicken, chicken breast, chicken thigh, etc. 
+    If you just want chicken thighs, type chicken thigh. 
+    Make sure to type the singular form of whatever you want, without quantities. 
+    The allergens filter box excludes recipes that have any of the specified allergens, 
+    although make sure to verify the ingredients yourself, as there can always be mistakes."""
+    })
 @st.cache_data
 def load_searchby():
     tagset = set()
