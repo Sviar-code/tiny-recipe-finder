@@ -78,9 +78,9 @@ allergens = sorted(["gluten", "crustaceans", "eggs", "fish", "peanuts", "soy", "
 "alpha-gal"])
 
 def home():
-    filter_column, recipes_column = st.columns([1, 3])
     st.header("Welcome to tiny-recipe-finder!")
     st.subheader("Filter by ingredients, allergens, tags, title, or equipment used.")
+    filter_column, recipes_column = st.columns([1, 3])
     with filter_column:
         ingredients_box = st.multiselect("Ingredients...", ingredients, key="ingredients", select_all = False, wrap=True)
         equipment_box = st.multiselect("Equipment...", equipment, key="equipment", select_all = False, wrap=True)
