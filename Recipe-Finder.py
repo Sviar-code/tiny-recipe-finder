@@ -89,6 +89,7 @@ def home():
     st.subheader("Filter by ingredients, allergens, tags, title, or equipment used.")
     filter_column, recipes_column = st.columns([1, 3])
     with filter_column:
+        ingredients_text = st.text_input("Ingredients...", placeholder = "Search for an ingredient.")
         ingredients_box = st.multiselect("Ingredients...", ingredients, key="ingredients", select_all = False, wrap=True, accept_new_options=True)
         equipment_box = st.multiselect("Equipment...", equipment, key="equipment", select_all = False, wrap=True, accept_new_options=True)
         tags_box = st.multiselect("Tags...", tags, key="tags", select_all = False, wrap=True, accept_new_options=True)
