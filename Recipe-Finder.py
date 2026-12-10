@@ -89,11 +89,11 @@ def home():
     st.subheader("Filter by ingredients, allergens, tags, title, or equipment used.")
     filter_column, recipes_column = st.columns([1, 3])
     with filter_column:
-        ingredients_box = st.multiselect("Ingredients...", ingredients, key="ingredients", select_all = False, wrap=True, accept_new_options=True)
-        equipment_box = st.multiselect("Equipment...", equipment, key="equipment", select_all = False, wrap=True, accept_new_options=True)
-        tags_box = st.multiselect("Tags...", tags, key="tags", select_all = False, wrap=True, accept_new_options=True)
-        titles_box = st.selectbox("Title...", titles, key="gender", index=None, accept_new_options=True)
-        allergens_box = st.multiselect("Allergens to avoid...", allergens, key="allergens", select_all = False, wrap=True, accept_new_options=True)
+        ingredients_box = st.multiselect("Ingredients...", ingredients, key="ingredients", select_all = False, wrap=True, accept_new_options=True, autocomplete="off")
+        equipment_box = st.multiselect("Equipment...", equipment, key="equipment", select_all = False, wrap=True, accept_new_options=True, autocomplete="off")
+        tags_box = st.multiselect("Tags...", tags, key="tags", select_all = False, wrap=True, accept_new_options=True, autocomplete="off")
+        titles_box = st.selectbox("Title...", titles, key="gender", index=None, accept_new_options=True, autocomplete="off")
+        allergens_box = st.multiselect("Allergens to avoid...", allergens, key="allergens", select_all = False, wrap=True, accept_new_options=True, autocomplete="off")
         generate_button = st.button("Search", type="primary", icon="🔍", key="search_button")
     if generate_button:
         st.session_state["currentrecipesdf"] = []
