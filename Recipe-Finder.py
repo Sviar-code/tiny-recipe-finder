@@ -7,6 +7,16 @@ from pathlib import Path
 #This is the current recipe list, which persists between refreshes until a new search is conducted. 
 if "currentrecipesdf" not in st.session_state:
     st.session_state["currentrecipesdf"] = []
+if "lim_tags" not in st.session_state:
+    st.session_state["lim_tags"] = []
+if "lim_equipment" not in st.session_state:
+    st.session_state["lim_equipment"] = []
+if "lim_ingredients" not in st.session_state:
+    st.session_state["lim_ingredients"] = []
+if "lim_title" not in st.session_state:
+    st.session_state["lim_titles"] = []
+if "lim_allergens" not in st.session_state:
+    st.session_state["lim_allergens"] = []
 
 # Paths
 BASE = Path(__file__).parent
@@ -74,27 +84,42 @@ recipesdf = load_recipes()
 recipes_usefuldf = load_recipes_useful()
 
 #Creating lists and sorting them alphabetically from the dictionaries
-ingredients = sorted(recipes_usefuldf["ingredients"])
-equipment = sorted(recipes_usefuldf["equipment"])
-tags = sorted(searchbydf["tags"])
-titles = sorted(recipes_usefuldf["titles"])
+ingredients = sorted(recipes_usefuldf["ingredients"]).tolower()
+equipment = sorted(recipes_usefuldf["equipment"]).tolower()
+tags = sorted(searchbydf["tags"]).tolower()
+titles = sorted(recipes_usefuldf["titles"]).tolower()
 
 #A list of the EU 14 allergens + alpha-gal
 allergens = sorted(["gluten", "crustaceans", "eggs", "fish", "peanuts", "soy", "milk",
 "nuts", "celery", "mustard", "sesame", "sulphites", "lupin", "molluscs",
 "alpha-gal"])
 
+def sortinginput(superstringarray, substring):
+    if substring is None or substring = "":
+        return
+    for i in superstringarray:
+        if substring not in superstringarray[i]:
+            superstringarray.remove(substring)
+            
+
 def home():
     st.header("Welcome to tiny-recipe-finder!")
     st.subheader("Filter by ingredients, allergens, tags, title, or equipment used.")
     filter_column, recipes_column = st.columns([1, 3])
     with filter_column:
-        ingredients_text = st.text_input("Ingredients...", placeholder = "Search for an ingredient.")
-        ingredients_box = st.multiselect("Ingredients...", ingredients, key="ingredients", select_all = False, wrap=True, accept_new_options=True)
-        equipment_box = st.multiselect("Equipment...", equipment, key="equipment", select_all = False, wrap=True, accept_new_options=True)
-        tags_box = st.multiselect("Tags...", tags, key="tags", select_all = False, wrap=True, accept_new_options=True)
-        titles_box = st.selectbox("Title...", titles, key="gender", index=None, accept_new_options=True)
-        allergens_box = st.multiselect("Allergens to avoid...", allergens, key="allergens", select_all = False, wrap=True, accept_new_options=True)
+        ingredients_text = st.text_input("Ingredients...", placeholder = "Search for ingredients.")
+        if (ingredients_text
+        for i in ingredients:
+            if ingredients_
+        ingredients_box = st.multiselect("Ingredients...", ingredients2, key="ingredients", select_all = False, wrap=True, accept_new_options=True)
+        equipment_text = st.text_input("Equipment...", placeholder = "Search for equipment.")
+        equipment_box = st.multiselect("Equipment...", equipment2, key="equipment", select_all = False, wrap=True, accept_new_options=True)
+        tags_text = st.text_input("Tags...", placeholder = "Search for tags.")
+        tags_box = st.multiselect("Tags...", tags2, key="tags", select_all = False, wrap=True, accept_new_options=True)
+        titles_text = st.text_input("Title...", placeholder = "Search for a title.")
+        titles_box = st.selectbox("Title...", titles2, key="gender", index=None, accept_new_options=True)
+        allergens_text = st.text_input("Allergens...", placeholder = "Enter allergens to exclude.")
+        allergens_box = st.multiselect("Allergens to avoid...", allergens2, key="allergens", select_all = False, wrap=True, accept_new_options=True)
         generate_button = st.button("Search", type="primary", icon="🔍", key="search_button")
     if generate_button:
         st.session_state["currentrecipesdf"] = []
