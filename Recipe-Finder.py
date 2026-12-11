@@ -95,7 +95,7 @@ allergens = sorted(["gluten", "crustaceans", "eggs", "fish", "peanuts", "soy", "
 "alpha-gal"])
 
 def sortinginput(superstringarray, substring):
-    if substring is None or substring = "":
+    if substring is None or substring == "":
         return
     for i in superstringarray:
         if substring not in superstringarray[i]:
