@@ -29,15 +29,15 @@ st.set_page_config(
     page_icon="🍝",
     layout="wide",
     initial_sidebar_state="expanded",
-    menu_items = {
-    "About" : """
-    To use the filters, click them and start typing. The filters are inclusive, 
-    so type chicken to get recipes with chicken, chicken breast, chicken thigh, etc. 
-    If you just want chicken thighs, type chicken thigh. 
-    Make sure to type the singular form of whatever you want, without quantities. 
-    The allergens filter box excludes recipes that have any of the specified allergens, 
-    although make sure to verify the ingredients yourself, as there can always be mistakes."""
-    })
+    menu_items={
+        "About": """Search for an ingredient, equipment, tag, or title, 
+        and/or exclude recipes that have the specified allergens.
+        Click search to generate a list of URL's and the recipe summary (if available.)
+        Always verify the recipe ingredients yourself, as ingredients
+        can slip through the allergen labelling system."""
+    }
+)
+
 @st.cache_data
 def load_searchby():
     tagset = set()
@@ -107,18 +107,15 @@ def home():
     st.subheader("Filter by ingredients, allergens, tags, title, or equipment used.")
     filter_column, recipes_column = st.columns([1, 3])
     with filter_column:
-        ingredients_text = st.text_input("Ingredients...", placeholder = "Search for ingredients.")
-        if (ingredients_text
-        for i in ingredients:
-            if ingredients_
+        #ingredients_text = st.text_input("Ingredients...", placeholder = "Search for ingredients.")
         ingredients_box = st.multiselect("Ingredients...", ingredients2, key="ingredients", select_all = False, wrap=True, accept_new_options=True)
-        equipment_text = st.text_input("Equipment...", placeholder = "Search for equipment.")
+        #equipment_text = st.text_input("Equipment...", placeholder = "Search for equipment.")
         equipment_box = st.multiselect("Equipment...", equipment2, key="equipment", select_all = False, wrap=True, accept_new_options=True)
-        tags_text = st.text_input("Tags...", placeholder = "Search for tags.")
+        #tags_text = st.text_input("Tags...", placeholder = "Search for tags.")
         tags_box = st.multiselect("Tags...", tags2, key="tags", select_all = False, wrap=True, accept_new_options=True)
-        titles_text = st.text_input("Title...", placeholder = "Search for a title.")
+        #titles_text = st.text_input("Title...", placeholder = "Search for a title.")
         titles_box = st.selectbox("Title...", titles2, key="gender", index=None, accept_new_options=True)
-        allergens_text = st.text_input("Allergens...", placeholder = "Enter allergens to exclude.")
+        #allergens_text = st.text_input("Allergens...", placeholder = "Enter allergens to exclude.")
         allergens_box = st.multiselect("Allergens to avoid...", allergens2, key="allergens", select_all = False, wrap=True, accept_new_options=True)
         generate_button = st.button("Search", type="primary", icon="🔍", key="search_button")
     if generate_button:
