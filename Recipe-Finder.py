@@ -118,11 +118,7 @@ def home():
         #allergens_text = st.text_input("Allergens...", placeholder = "Enter allergens to exclude.")
         allergens_box = st.multiselect("Allergens to avoid...", allergens, key="allergens", select_all = False, wrap=True, accept_new_options=True)
         generate_button = st.button("Search", type="primary", icon="🔍", key="search_button")
-        col1, col2 = st.columns(2)
-        with col1:
-            st.write("Test111111")
-        with col2:
-            st.write("Test2")
+        st.link_button("License - creativecommons.org/licenses/by-sa/4.0", "creativecommons.org/licenses/by-sa/4.0")
     if generate_button:
         st.session_state["currentrecipesdf"] = []
         for j in range(len(recipesdf)):
